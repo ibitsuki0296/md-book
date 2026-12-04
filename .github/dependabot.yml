@@ -4,6 +4,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # v5 breaks the Pages deploy (deploy-pages finds no artifact); see pages.yml.
+      - dependency-name: actions/upload-pages-artifact
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: npm
     directory: /
     schedule:
